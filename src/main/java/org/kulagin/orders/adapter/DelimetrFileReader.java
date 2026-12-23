@@ -1,4 +1,7 @@
-package OrdersKulaginProject.org;
+package org.kulagin.orders.adapter;
+
+import org.kulagin.orders.io.FileNotFoundRuntimeException;
+import org.kulagin.orders.model.Order;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -9,14 +12,19 @@ import java.nio.file.Path;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
-public class DelimetrFileReader extends FileReader {
+public class DelimetrFileReader implements OrderFileAdapter {
 
-    public DelimetrFileReader(Path path) {
-        super(path);
+    @Override
+    public boolean supports(Path path) {
+        Path fileName = path.getFileName();
+        return fileName != null
+                && fileName.toString().toLowerCase(Locale.ROOT).endsWith(".txt");
     }
 
-    public List<Order> readLines(Path path) throws IOException {
+    @Override
+    public List<Order> read(Path path) throws IOException {
         List<Order> orders = new ArrayList<>();
         String[] fields;
 

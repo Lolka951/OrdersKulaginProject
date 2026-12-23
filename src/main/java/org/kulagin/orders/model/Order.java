@@ -1,4 +1,4 @@
-package OrdersKulaginProject.org;
+package org.kulagin.orders.model;
 
 import java.time.LocalDateTime;
 
@@ -8,7 +8,17 @@ public class Order {
     private final int quantity;
 
     public Order(String companyName, LocalDateTime dateTime, int quantity) {
-        this.companyName = companyName;
+        if (companyName == null || companyName.isBlank()) {
+            throw new IllegalArgumentException("Название компании не должно быть пустым");
+        }
+        if (dateTime == null) {
+            throw new IllegalArgumentException("Время заказа не должно быть null");
+        }
+        if (quantity < 0) {
+            throw new IllegalArgumentException("Количество цемента не может быть отрицательным");
+        }
+
+        this.companyName = companyName.trim();
         this.dateTime = dateTime;
         this.quantity = quantity;
     }

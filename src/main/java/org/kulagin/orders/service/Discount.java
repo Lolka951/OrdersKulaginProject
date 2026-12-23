@@ -1,4 +1,6 @@
-package OrdersKulaginProject.org;
+package org.kulagin.orders.service;
+
+import org.kulagin.orders.model.PricedOrder;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

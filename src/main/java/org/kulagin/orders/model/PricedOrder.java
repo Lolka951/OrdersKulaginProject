@@ -1,4 +1,4 @@
-package OrdersKulaginProject.org;
+package org.kulagin.orders.model;
 
 import java.math.BigDecimal;
 
